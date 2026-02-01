@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EthioRent Pro | The #1 Marketplace in Ethiopia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .hidden { display: none; }
+        .blur-text { filter: blur(8px); transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-[100] px-4 py-3">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-8">
+                <h1 class="text-2xl font-black text-blue-900 flex items-center gap-2 cursor-pointer" onclick="showSection('home')">
+                    <span class="bg-blue-600 text-white p-1 rounded-lg"><i data-lucide="home"></i></span>
+                    ETHIO<span class="text-blue-500">RENT</span>
+                </h1>
+                <div class="hidden md:flex gap-6 font-semibold text-gray-500 text-sm">
+                    <a href="#" onclick="showSection('home')" class="hover:text-blue-600">Find a Home</a>
+                    <a href="#" onclick="showSection('post')" class="hover:text-blue-600">List Your Property</a>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-50 px-4 py-2 rounded-2xl border border-blue-100 text-right">
+                    <p class="text-[9px] text-blue-400 uppercase font-extrabold tracking-widest">Your Wallet</p>
+                    <p class="text-lg font-black text-blue-900 leading-none"><span id="balanceDisplay">0.00</span> <small class="text-[10px]">ETB</small></p>
+                </div>
+                <button onclick="toggleModal('depositModal')" class="bg-yellow-400 hover:bg-yellow-500 text-blue-900 p-3 rounded-xl shadow-sm transition active:scale-95">
+                    <i data-lucide="wallet"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SEARCH -->
+    <section id="home-section">
+        <div class="bg-blue-900 py-16 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-6">Find your next home in <span class="text-yellow-400 text-underline">Addis Ababa</span></h2>
+                <div class="bg-white p-2 rounded-3xl shadow-2xl flex flex-col md:flex-row gap-2">
+                    <div class="flex-1 flex items-center gap-2 px-4 border-b md:border-b-0 md:border-r">
+                        <i data-lucide="map-pin" class="text-blue-500"></i>
+                        <select id="locationFilter" class="w-full py-4 outline-none font-semibold text-gray-700">
+                            <option value="">All Locations</option>
+                            <option>Bole</option>
+                            <option>CMC / Ayat</option>
+                            <option>Old Airport</option>
+                            <option>Kazanchis</option>
+                            <option>Lebu / Lafto</option>
+                        </select>
+                    </div>
+                    <div class="flex-1 flex items-center gap-2 px-4">
+                        <i data-lucide="home" class="text-blue-500"></i>
+                        <select class="w-full py-4 outline-none font-semibold text-gray-700">
+                            <option>House Type</option>
+                            <option>Apartment</option>
+                            <option>Villa / G+1</option>
+                            <option>Condominium</option>
+                        </select>
+                    </div>
+                    <button class="bg-blue-600 text-white px-10 py-4 rounded-2xl font-bold hover:bg-blue-700 transition shadow-lg">Search</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LISTINGS GRID -->
+        <div class="max-w-7xl mx-auto p-6 mt-10">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-2xl font-black text-gray-800 tracking-tight">Featured Listings</h3>
+                <div class="flex gap-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">Newest First</span>
+                </div>
+            </div>
+
+            <div id="listingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Listing Card 1 -->
+                <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm overflow-hidden card-hover">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600" class="h-64 w-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full flex items-center gap-1 text-[10px] font-bold text-blue-600 shadow-sm">
+                            <i data-lucide="shield-check" size="12"></i> VERIFIED BY ETHIORENT
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-2xl font-black text-blue-900">45,000 <small class="text-sm font-normal text-gray-400 uppercase">ETB/mo</small></span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800">Modern 3BR Apartment</h4>
+                        <p class="text-gray-400 text-sm mb-6 flex items-center gap-1"><i data-lucide="map-pin" size="14"></i> Bole, Near Edna Mall</p>
+                        
+                        <div class="flex gap-4 mb-6 border-y py-3 border-gray-50">
+                            <span class="text-xs font-bold text-gray-500 flex items-center gap-1"><i data-lucide="bed" size="14"></i> 3 Beds</span>
+                            <span class="text-xs font-bold text-gray-500 flex items-center gap-1"><i data-lucide="bath" size="14"></i> 2 Baths</span>
+                            <span class="text-xs font-bold text-gray-500 flex items-center gap-1"><i data-lucide="maximize" size="14"></i> 140 m²</span>
+                        </div>
+
+                        <div id="unlock-1" class="bg-gray-50 p-4 rounded-2xl text-center border-2 border-dashed border-gray-100">
+                            <div class="blur-text text-xl font-black mb-3 text-gray-400 tracking-widest">0911000000</div>
+                            <button onclick="unlockContact(1, 50)" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition shadow-md">
+                                Reveal Contact (50 ETB)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm overflow-hidden card-hover">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600" class="h-64 w-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-2xl font-black text-blue-900">120,000 <small class="text-sm font-normal text-gray-400 uppercase">ETB/mo</small></span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800">Luxury G+1 Villa</h4>
+                        <p class="text-gray-400 text-sm mb-6 flex items-center gap-1"><i data-lucide="map-pin" size="14"></i> CMC, Safari Area</p>
+                        
+                        <div class="flex gap-4 mb-6 border-y py-3 border-gray-50">
+                            <span class="text-xs font-bold text-gray-500 flex items-center gap-1"><i data-lucide="bed" size="14"></i> 5 Beds</span>
+                            <span class="text-xs font-bold text-gray-500 flex items-center gap-1"><i data-lucide="bath" size="14"></i> 4 Baths</span>
+                        </div>
+
+                        <div id="unlock-2" class="bg-gray-50 p-4 rounded-2xl text-center border-2 border-dashed border-gray-100">
+                            <div class="blur-text text-xl font-black mb-3 text-gray-400 tracking-widest">0912445566</div>
+                            <button onclick="unlockContact(2, 50)" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition shadow-md">
+                                Reveal Contact (50 ETB)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POST A PROPERTY SECTION -->
+    <section id="post-section" class="hidden py-16 px-4">
+        <div class="max-w-2xl mx-auto bg-white rounded-[2.5rem] shadow-xl p-10 border border-gray-100">
+            <h2 class="text-3xl font-black text-blue-900 mb-2">List Your Property</h2>
+            <p class="text-gray-500 mb-8">Reach thousands of house seekers. Listing cost: <span class="text-blue-600 font-bold">100 ETB</span></p>
+            
+            <form class="space-y-6" id="postForm">
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">House Title</label>
+                    <input type="text" id="newTitle" placeholder="e.g. Modern Studio in Kazanchis" class="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500 transition">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Sub-City</label>
+                        <select id="newLoc" class="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500 transition">
+                            <option>Bole</option>
+                            <option>CMC</option>
+                            <option>Ayat</option>
+                            <option>Kazanchis</option>
+                            <option>Lebu</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Rent (ETB/Mo)</label>
+                        <input type="number" id="newPrice" placeholder="20,000" class="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Your Phone Number</label>
+                    <input type="text" id="newPhone" placeholder="09..." class="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500 transition">
+                </div>
+                <button type="button" onclick="submitListing()" class="w-full bg-blue-900 text-white py-5 rounded-2xl font-black text-lg shadow-xl hover:bg-blue-800 transition">
+                    Pay 100 ETB & Post Ad
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- DEPOSIT MODAL -->
+    <div id="depositModal" class="fixed inset-0 bg-blue-900/60 hidden flex items-center justify-center z-[200] p-4 backdrop-blur-md">
+        <div class="bg-white w-full max-w-sm rounded-[3rem] p-10 shadow-2xl text-center">
+            <div class="w-20 h-20 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="zap" size="40"></i>
+            </div>
+            <h3 class="text-2xl font-black text-gray-800 mb-2">Top Up Wallet</h3>
+            <p class="text-gray-500 mb-8 text-sm">Add funds via Telebirr simulation.</p>
+            
+            <input type="number" id="depAmount" placeholder="Amount (ETB)" class="w-full p-5 bg-gray-50 rounded-2xl text-2xl font-black text-center mb-6 outline-none border-2 border-transparent focus:border-yellow-400">
+            
+            <div class="flex flex-col gap-3">
+                <button onclick="addFunds()" class="w-full bg-blue-900 text-white py-5 rounded-2xl font-black text-lg shadow-lg active:scale-95 transition">Confirm Deposit</button>
+                <button onclick="toggleModal('depositModal')" class="text-gray-400 font-bold py-2">Later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-100 py-12 px-6 mt-20">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-xl font-black text-blue-900 mb-4 tracking-tighter italic uppercase">ETHIO<span class="text-blue-500">RENT</span></h2>
+            <p class="text-gray-400 text-sm mb-8">Developed for the next generation of Ethiopian Real Estate.</p>
+            <div class="flex justify-center gap-6 text-gray-400">
+                <i data-lucide="facebook" class="hover:text-blue-600 cursor-pointer"></i>
+                <i data-lucide="instagram" class="hover:text-pink-500 cursor-pointer"></i>
+                <i data-lucide="message-circle" class="hover:text-blue-400 cursor-pointer"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. STATE MANAGEMENT
+        let balance = 0;
+        lucide.createIcons();
+
+        // 2. NAVIGATION
+        function showSection(id) {
+            document.getElementById('home-section').classList.add('hidden');
+            document.getElementById('post-section').classList.add('hidden');
+            document.getElementById(id + '-section').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        // 3. WALLET LOGIC
+        function toggleModal(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        function addFunds() {
+            const amt = parseFloat(document.getElementById('depAmount').value);
+            if (!amt || amt <= 0) return alert("Enter amount");
+            
+            balance += amt;
+            updateUI();
+            toggleModal('depositModal');
+            document.getElementById('depAmount').value = '';
+            alert("Deposit Successful!");
+        }
+
+        function updateUI() {
+            document.getElementById('balanceDisplay').innerText = balance.toFixed(2);
+        }
+
+        // 4. UNLOCK LOGIC (REVENUE GENERATION)
+        function unlockContact(id, cost) {
+            if (balance < cost) {
+                alert(`You need ${cost} ETB to see this. Please deposit funds.`);
+                toggleModal('depositModal');
+                return;
+            }
+
+            if(confirm(`Pay ${cost} ETB to see the owner's phone?`)) {
+                balance -= cost;
+                updateUI();
+                const container = document.getElementById('unlock-' + id);
+                const number = (id === 1) ? '0911 44 55 66' : '0922 88 77 66';
+                container.innerHTML = `
+                    <p class="text-[10px] font-black text-green-500 mb-1">UNLOCKED</p>
+                    <div class="text-2xl font-black text-blue-900 mb-3">${number}</div>
+                    <a href="tel:${number}" class="bg-green-600 text-white w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg">
+                        <i data-lucide="phone-call" size="18"></i> Call Owner
+                    </a>
+                `;
+                lucide.createIcons();
+            }
+        }
+
+        // 5. POSTING LOGIC (ADDITIONAL REVENUE)
+        function submitListing() {
+            const cost = 100;
+            const title = document.getElementById('newTitle').value;
+            const loc = document.getElementById('newLoc').value;
+            const price = document.getElementById('newPrice').value;
+            const phone = document.getElementById('newPhone').value;
+
+            if(!title || !price || !phone) return alert("Fill all fields");
+
+            if (balance < cost) {
+                alert(`Listing a house costs ${cost} ETB. Please deposit funds.`);
+                toggleModal('depositModal');
+                return;
+            }
+
+            balance -= cost;
+            updateUI();
+
+            // Add the new house to the grid
+            const grid = document.getElementById('listingsGrid');
+            const newId = Date.now();
+            const card = document.createElement('div');
+            card.className = "bg-white rounded-[2rem] border border-gray-100 shadow-sm overflow-hidden card-hover";
+            card.innerHTML = `
+                <img src="https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=600" class="h-64 w-full object-cover">
+                <div class="p-6">
+                    <span class="text-2xl font-black text-blue-900">${parseFloat(price).toLocaleString()} <small class="text-sm font-normal text-gray-400">ETB/mo</small></span>
+                    <h4 class="text-lg font-bold text-gray-800">${title}</h4>
+                    <p class="text-gray-400 text-sm mb-6 flex items-center gap-1"><i data-lucide="map-pin" size="14"></i> ${loc}, Addis Ababa</p>
+                    <div id="unlock-${newId}" class="bg-gray-50 p-4 rounded-2xl text-center border-2 border-dashed border-gray-100">
+                        <div class="blur-text text-xl font-black mb-3 text-gray-400 tracking-widest">${phone.substring(0,4)}***</div>
+                        <button onclick="unlockContact(${newId}, 50)" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold">Reveal Contact (50 ETB)</button>
+                    </div>
+                </div>
+            `;
+            grid.prepend(card);
+            lucide.createIcons();
+            
+            showSection('home');
+            alert("Your house is now live! Thank you for using EthioRent.");
+        }
+    </script>
+</body>
+</html>
